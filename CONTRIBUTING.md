@@ -1,6 +1,6 @@
 # Contributing
 
-*(En español: [CONTRIBUTING.es.md](CONTRIBUTING.es.md))*
+*([Português (Brasil)](CONTRIBUTING.pt-br.md) · En español: [CONTRIBUTING.es.md](CONTRIBUTING.es.md))*
 
 ## Adding a model or a version
 

@@ -1,10 +1,18 @@
 # Open Epson Chipless
 
+## XP-241 experimental extension / Extensão experimental XP-241
+
+- **[I want to implement it myself](docs/en/xp241.md#manual-implementation)** / [Eu mesmo vou implementar](docs/pt-br/XP241.md#eu-mesmo-vou-implementar)
+- **[I want to use AI](docs/en/xp241.md#ai-assisted-implementation)** / [Quero implementar com IA](docs/pt-br/XP241.md#quero-implementar-com-ia)
+- [Hardware trial and limitations](docs/en/xp241-mf22qa-hardware-report.md)
+
+The MF22QA port has positive hardware evidence on one XP-241; a reliable flashing workflow has not been validated. The original XP-247 support below is unchanged.
+
 Build a patched firmware **from your own official Epson package**, so an Epson XP-243 / XP-245 /
 XP-247 keeps printing when the ink cartridge chips are missing, empty, or unreadable. No paid keys,
 no activation servers, no vendor code, no firmware redistributed here.
 
-[Leer en español](README.es.md) · [Protocol for LLM agents](AGENTS.md) · [Legal framework](LEGAL_AND_ETHICS.md)
+[Leia em português (Brasil)](README.pt-br.md) · [Leer en español](README.es.md) · [Protocol for LLM agents](AGENTS.md) · [Legal framework](LEGAL_AND_ETHICS.md)
 
 > **Status: verified on real hardware, with the chip physically covered.**
 > An Epson XP-247 running `20.25.EF20J9` was flashed with the image this repo builds. A colour

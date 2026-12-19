@@ -5,7 +5,7 @@ XP-243 / XP-245 / XP-247 siga imprimiendo cuando los chips de los cartuchos no e
 no se pueden leer. Sin claves de pago, sin servidores de activación, sin código del vendedor y sin
 redistribuir firmware.
 
-[Read in English](README.md) · [Protocolo para agentes LLM](AGENTS.md) · [Marco legal](MARCO_LEGAL_Y_ETICO.md)
+[Português (Brasil)](README.pt-br.md) · [Read in English](README.md) · [Protocolo para agentes LLM](AGENTS.md) · [Marco legal](MARCO_LEGAL_Y_ETICO.md)
 
 > **Estado: verificado en hardware real y con el chip tapado físicamente.**
 > Una Epson XP-247 con `20.25.EF20J9` se flasheó con la imagen que construye este repo. Un cartucho
