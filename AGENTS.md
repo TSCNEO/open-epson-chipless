@@ -1,5 +1,9 @@
 # AGENTS.md — protocol for LLM agents
 
+## XP-241 / MF22QA experimental extension
+
+For the XP-241, use [the separate MF22QA guide](docs/en/xp241.md), exact hashes and reviewed offline spec. The EF20J9 numbers below apply to the upstream family only. The MF22QA hardware trial is positive but cannot authorize a new flash. Maintain the experimental offline gate; never alter hardware automatically. Report the known updater failure, positive power-cycle observation, and untested recovery/full CMYK. No binaries, EEPROM changes, activation or private device identifiers.
+
 You are an automated agent asked to reproduce, verify or extend this work. Read this file
 completely before running any command. It exists because a wrong assumption here leaves a real
 printer unable to boot.
@@ -195,3 +199,4 @@ Anything you could not verify goes in `not validated`. Do not fill it with assum
 If hardware was involved, fill in [docs/en/result-template.md](docs/en/result-template.md) and add
 it to the repository. If it was not, say so explicitly: half a verified result honestly labelled is
 worth more than a complete story without evidence.
+

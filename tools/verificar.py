@@ -62,6 +62,52 @@ def verifica(original: bytes, generado: bytes, spec: dict) -> dict:
     seg1_nuevo = generado[fin_nuevo + layout["offset_seg1"]:]
     fo_orig = inf_orig["blocks"][0]["segments"][1]["flash_offset"]
     fo_nuevo = inf_nuevo["blocks"][0]["segments"][1]["flash_offset"]
+    if fo_orig != layout.get("seg1_flash_offset", 0):
+        problemas.append("offset de flash original no coincide con spec")
+    if inf_orig["rcx_sha256"] != spec["sha256_rcx_base"]:
+        problemas.append("SHA-256 original no coincide con spec")
+    # Compare the complete overlapping flash segment, not just the prefix.
+    # An MF package may contain the bootloader (origin 0) or omit it.
+    familia_mf = inf_orig["package"].split(".")[2].startswith("MF")
+    if familia_mf:
+        if spec.get("revision_estatica") != "approved":
+            problemas.append("spec MF sin revision estatica approved")
+        if fo_nuevo != 0x10000:
+            problemas.append("la imagen MF debe excluir el bootloader")
+    n0 = inf_orig["blocks"][0]["segments"][1]["size"]
+    n1 = inf_nuevo["blocks"][0]["segments"][1]["size"]
+    delta = fo_nuevo - fo_orig
+    if delta < 0 or delta + n1 != n0 or fo_nuevo not in (0, 0x10000):
+        problemas.append("segmentos flash no alineados o longitud alterada")
+    else:
+        orig = seg1_orig[delta:n0]
+        gen = seg1_nuevo[:n1]
+        ptr = layout["prefijo_flash_inicio"] + spec["hook"]["offset_puntero_trampolin"] - fo_nuevo
+        hook = int(spec["hook"]["va"], 0) - fo_nuevo
+        hook_len = len(spec["parches"]) * 8 + 76
+        if not (0 <= ptr <= n1 - 4 and 0 <= hook <= n1 - hook_len):
+            problemas.append("rangos de parche fuera del segmento")
+        else:
+            permit = set(range(ptr, ptr+4)) | set(range(hook, hook+hook_len))
+            if any(a != b and i not in permit for i, (a,b) in enumerate(zip(orig,gen))):
+                problemas.append("diferencias fuera de rangos autorizados en seg1")
+            if struct.unpack_from("<I", gen, ptr)[0] != int(spec["hook"]["va"], 0):
+                problemas.append("puntero generado no apunta al hook indicado")
+            if gen == orig:
+                problemas.append("seg1 no contiene ninguna modificacion")
+            # Independent check of hook instructions and literal table.
+            expected = [
+                0xE92D401F, 0xE28F0038, 0xE8B00006, 0xE3510000,
+                0x0A000001, 0xE5812000, 0xEAFFFFFA, 0xE59F301C,
+                0xE12FFF33, 0xE3A00000, 0xEE070F15, 0xEE070FD5,
+                0xEE070F95, 0xE8BD401F, 0xE51FF004,
+                int(spec["hook"]["destino_original"], 0),
+                int(spec["hook"]["funcion_flush_dcache"], 0),
+            ]
+            expected += [int(x[k],0) for x in spec["parches"] for k in ("va","nuevo")]
+            expected += [0,0]
+            if gen[hook:hook+hook_len] != struct.pack("<"+"I"*len(expected),*expected):
+                problemas.append("codigo o tabla del hook no coincide con spec")
     ini, fin = layout["prefijo_flash_inicio"], layout["prefijo_flash_fin"]
     pref_orig = seg1_orig[ini - fo_orig:fin - fo_orig]
     pref_nuevo = seg1_nuevo[ini - fo_nuevo:fin - fo_nuevo]
@@ -86,6 +132,9 @@ def verifica(original: bytes, generado: bytes, spec: dict) -> dict:
         "original": {"sha256": inf_orig["rcx_sha256"], "version": inf_orig["package"]},
         "generado": {"sha256": inf_nuevo["rcx_sha256"], "version": inf_nuevo["package"]},
         "componentes_intactos": firma_componentes(inf_orig) == firma_componentes(inf_nuevo),
+        "experimental_offline": familia_mf,
+        "hardware_validado": False if familia_mf else None,
+        "autorizado_para_grabar": False if familia_mf else None,
     }
 
 
@@ -111,3 +160,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

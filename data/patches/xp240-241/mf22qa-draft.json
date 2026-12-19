@@ -1,0 +1,398 @@
+{
+  "version_base": "20.26.MF22QA.FY16",
+  "version_declarada": "20.26.ZZ99Z9.FY16",
+  "sha256_rcx_base": "142f6a5e60405dcce8689c793225d65c23d248a05fa2de1fdd78e2fed6b869b1",
+  "crom3_base_ram": "0x41C2D000",
+  "layout": {
+    "tamano_z1": 7483392,
+    "tamano_z2": 2109440,
+    "tamano_cabecera_ipl": 4096,
+    "tamano_seg0": 8192,
+    "offset_seg1": 12288,
+    "tamano_bootloader": 65536,
+    "prefijo_flash_inicio": 65536,
+    "prefijo_flash_fin": 262144,
+    "crom3_offset_flash": 2162688,
+    "seg1_flash_offset": 0
+  },
+  "hook": {
+    "va": "0x00032100",
+    "offset_instr_trampolin": 25404,
+    "offset_puntero_trampolin": 25408,
+    "instr_trampolin": "0xE51FF004",
+    "destino_original": "0x41EBC4FC",
+    "funcion_flush_dcache": "0x00015840"
+  },
+  "parches": [
+    {
+      "va": "0x41C2E07C",
+      "original": "0xE92D47F0",
+      "nuevo": "0xE3A00000",
+      "nota": "lectura CSIC: devuelve exito"
+    },
+    {
+      "va": "0x41C2E080",
+      "original": "0xE1A05001",
+      "nuevo": "0xE12FFF1E",
+      "nota": "lectura CSIC: retorno inmediato"
+    },
+    {
+      "va": "0x41C2E120",
+      "original": "0xE92D47F0",
+      "nuevo": "0xE3A00000",
+      "nota": "escritura CSIC: devuelve exito"
+    },
+    {
+      "va": "0x41C2E124",
+      "original": "0xE1A06001",
+      "nuevo": "0xE12FFF1E",
+      "nota": "escritura CSIC: retorno inmediato"
+    },
+    {
+      "va": "0x41C2FD28",
+      "original": "0xE3A00000",
+      "nuevo": "0xE3A00001",
+      "nota": "presencia: devuelve 1 siempre"
+    }
+  ],
+  "candidatos_pendientes_revision": [
+    {
+      "va": "0x41C32424",
+      "contexto": "cmp r0, #1 ; moveq r0, #0 ; beq #0x41c32458"
+    },
+    {
+      "va": "0x41C326CC",
+      "contexto": "cmp r0, #1 ; beq #0x41c327cc ; mov r0, r5"
+    },
+    {
+      "va": "0x41C34058",
+      "contexto": "cmp r0, #1 ; moveq r5, #0 ; bne #0x41c340a0"
+    },
+    {
+      "va": "0x41C34C00",
+      "contexto": "cmp r0, #1 ; moveq r5, #0 ; bne #0x41c34c48"
+    },
+    {
+      "va": "0x41C34CA0",
+      "contexto": "cmp r0, #1 ; movne r4, #0 ; beq #0x41c34d10"
+    },
+    {
+      "va": "0x41C352A4",
+      "contexto": "cmp r0, #1 ; movne r4, #0 ; beq #0x41c3531c"
+    },
+    {
+      "va": "0x41C35658",
+      "contexto": "cmp r0, #1 ; beq #0x41c3586c ; bl #0x41c3a670"
+    },
+    {
+      "va": "0x41C358CC",
+      "contexto": "cmp r0, #1 ; beq #0x41c359f4 ; mov r0, r7"
+    },
+    {
+      "va": "0x41C35A08",
+      "contexto": "cmp r0, #1 ; beq #0x41c35b30 ; bl #0x41c3a670"
+    },
+    {
+      "va": "0x41C35D4C",
+      "contexto": "cmp r0, #1 ; beq #0x41c36150 ; bl #0x41c3a670"
+    },
+    {
+      "va": "0x41C361E8",
+      "contexto": "cmp r0, #1 ; beq #0x41c36564 ; mov r0, fp"
+    },
+    {
+      "va": "0x41C365BC",
+      "contexto": "cmp r0, #1 ; beq #0x41c367f4 ; mov r0, r8"
+    },
+    {
+      "va": "0x41C36850",
+      "contexto": "cmp r0, #1 ; beq #0x41c36b18 ; mov r0, sb"
+    },
+    {
+      "va": "0x41C36B30",
+      "contexto": "cmp r0, #1 ; ldrne sb, [pc, #0x244] ; movne r0, #0"
+    },
+    {
+      "va": "0x41C36E9C",
+      "contexto": "cmp r0, #1 ; beq #0x41c36efc ; mov r0, #0xf"
+    },
+    {
+      "va": "0x41C37468",
+      "contexto": "cmp r0, #1 ; beq #0x41c375f8 ; bl #0x41c3089c"
+    },
+    {
+      "va": "0x41C37688",
+      "contexto": "cmp r0, #1 ; beq #0x41c37808 ; bl #0x41c3089c"
+    },
+    {
+      "va": "0x41C37884",
+      "contexto": "cmp r0, #1 ; beq #0x41c3789c ; bl #0x41c3089c"
+    },
+    {
+      "va": "0x41C3C3E4",
+      "contexto": "cmp r0, #0 ; bne #0x41c3c4b4 ; mov r1, sp"
+    },
+    {
+      "va": "0x41C40048",
+      "contexto": "mov r4, r0 ; mov r0, r6 ; bl #0x41c2e814"
+    },
+    {
+      "va": "0x41C40400",
+      "contexto": "cmp r0, #1 ; beq #0x41c40418 ; cmp r6, #1"
+    },
+    {
+      "va": "0x41C417FC",
+      "contexto": "cmp r0, #1 ; beq #0x41c4185c ; bl #0x41c4b008"
+    },
+    {
+      "va": "0x41C422D4",
+      "contexto": "cmp r0, #1 ; beq #0x41c4237c ; add r1, sp, #4"
+    },
+    {
+      "va": "0x41C42704",
+      "contexto": "cmp r0, #1 ; beq #0x41c42760 ; mov r2, #1"
+    },
+    {
+      "va": "0x41C42AD4",
+      "contexto": "cmp r0, #1 ; beq #0x41c42b40 ; bl #0x41c4b008"
+    },
+    {
+      "va": "0x41C43360",
+      "contexto": "cmp r0, #1 ; beq #0x41c433ac ; mov r0, #1"
+    },
+    {
+      "va": "0x41C43450",
+      "contexto": "cmp r0, #1 ; beq #0x41c434e0 ; mov r2, #0x12"
+    },
+    {
+      "va": "0x41C441D8",
+      "contexto": "cmp r0, #1 ; bne #0x41c44220 ; ldrb r0, [r4]"
+    },
+    {
+      "va": "0x41C455C8",
+      "contexto": "cmp r0, #1 ; moveq r4, #0x33 ; bleq #0x41c44410"
+    },
+    {
+      "va": "0x41C45B38",
+      "contexto": "cmp r0, #1 ; beq #0x41c45b9c ; add r1, sp, #4"
+    },
+    {
+      "va": "0x41C4624C",
+      "contexto": "cmp r0, #1 ; bne #0x41c46268 ; ldr r0, [pc, #0x894]"
+    },
+    {
+      "va": "0x41C490E4",
+      "contexto": "strb r0, [r4, #0x10] ; mov r0, r4 ; pop {r4, lr}"
+    },
+    {
+      "va": "0x41C49358",
+      "contexto": "cmp r0, #1 ; bne #0x41c49374 ; ldrb r0, [sp]"
+    },
+    {
+      "va": "0x41C4991C",
+      "contexto": "cmp r0, #1 ; beq #0x41c4994c ; bl #0x41c42c4c"
+    }
+  ],
+  "_procedencia": "Borrador de analisis offline. No instalar. 5 instrucciones iniciales candidatas; cobertura CSIC pendiente. No se ha autorizado construir.",
+  "familia": "Epson XP-240 / XP-241",
+  "codigo_firmware": "FWF732TL",
+  "revision_hardware": "pending",
+  "crom3_p0_sha256": "b35fb117dd188e935239618c4e3f828ce2e0ba3b51c4e0f4fa09360773098f53",
+  "z2_sha256_base": "3660a8da217b3392ed324903c48653a357b7414409ef13ce1b4990d8a4a09129",
+  "comparacion_EF_MF": [
+    {
+      "EF": "0x41C41958",
+      "MF_candidates": [
+        {
+          "va": "0x41c417fc",
+          "delta_bytes": -348,
+          "context": "cmp r0, #1 ; beq #0x41c4185c ; bl #0x41c4b008 ; mov r0, #0x288 ; bl #0x41c4acb4"
+        },
+        {
+          "va": "0x41c422d4",
+          "delta_bytes": 2428,
+          "context": "cmp r0, #1 ; beq #0x41c4237c ; add r1, sp, #4 ; mov r0, sp ; bl #0x41c3d49c"
+        },
+        {
+          "va": "0x41c42704",
+          "delta_bytes": 3500,
+          "context": "cmp r0, #1 ; beq #0x41c42760 ; mov r2, #1 ; mov r1, sp ; mov r0, r5"
+        }
+      ],
+      "state": "requires semantic review; never applied automatically"
+    },
+    {
+      "EF": "0x41C423C8",
+      "MF": null,
+      "state": "unresolved cross-module auxiliary; no automated substitution"
+    },
+    {
+      "EF": "0x41C42850",
+      "MF_candidates": [
+        {
+          "va": "0x41c42704",
+          "delta_bytes": -332,
+          "context": "cmp r0, #1 ; beq #0x41c42760 ; mov r2, #1 ; mov r1, sp ; mov r0, r5"
+        },
+        {
+          "va": "0x41c42ad4",
+          "delta_bytes": 644,
+          "context": "cmp r0, #1 ; beq #0x41c42b40 ; bl #0x41c4b008 ; mov r0, #0x288 ; bl #0x41c4acb4"
+        },
+        {
+          "va": "0x41c422d4",
+          "delta_bytes": -1404,
+          "context": "cmp r0, #1 ; beq #0x41c4237c ; add r1, sp, #4 ; mov r0, sp ; bl #0x41c3d49c"
+        }
+      ],
+      "state": "requires semantic review; never applied automatically"
+    },
+    {
+      "EF": "0x41C42B20",
+      "MF_candidates": [
+        {
+          "va": "0x41c42ad4",
+          "delta_bytes": -76,
+          "context": "cmp r0, #1 ; beq #0x41c42b40 ; bl #0x41c4b008 ; mov r0, #0x288 ; bl #0x41c4acb4"
+        },
+        {
+          "va": "0x41c42704",
+          "delta_bytes": -1052,
+          "context": "cmp r0, #1 ; beq #0x41c42760 ; mov r2, #1 ; mov r1, sp ; mov r0, r5"
+        },
+        {
+          "va": "0x41c43360",
+          "delta_bytes": 2112,
+          "context": "cmp r0, #1 ; beq #0x41c433ac ; mov r0, #1 ; bl #0x41c4ab60 ; bl #0x41c4224c"
+        }
+      ],
+      "state": "requires semantic review; never applied automatically"
+    },
+    {
+      "EF": "0x41C43390",
+      "MF_candidates": [
+        {
+          "va": "0x41c43360",
+          "delta_bytes": -48,
+          "context": "cmp r0, #1 ; beq #0x41c433ac ; mov r0, #1 ; bl #0x41c4ab60 ; bl #0x41c4224c"
+        },
+        {
+          "va": "0x41c43450",
+          "delta_bytes": 192,
+          "context": "cmp r0, #1 ; beq #0x41c434e0 ; mov r2, #0x12 ; mov r1, #0x288 ; mov r0, #0"
+        },
+        {
+          "va": "0x41c42ad4",
+          "delta_bytes": -2236,
+          "context": "cmp r0, #1 ; beq #0x41c42b40 ; bl #0x41c4b008 ; mov r0, #0x288 ; bl #0x41c4acb4"
+        }
+      ],
+      "state": "requires semantic review; never applied automatically"
+    },
+    {
+      "EF": "0x41C43480",
+      "MF_candidates": [
+        {
+          "va": "0x41c43450",
+          "delta_bytes": -48,
+          "context": "cmp r0, #1 ; beq #0x41c434e0 ; mov r2, #0x12 ; mov r1, #0x288 ; mov r0, #0"
+        },
+        {
+          "va": "0x41c43360",
+          "delta_bytes": -288,
+          "context": "cmp r0, #1 ; beq #0x41c433ac ; mov r0, #1 ; bl #0x41c4ab60 ; bl #0x41c4224c"
+        },
+        {
+          "va": "0x41c42ad4",
+          "delta_bytes": -2476,
+          "context": "cmp r0, #1 ; beq #0x41c42b40 ; bl #0x41c4b008 ; mov r0, #0x288 ; bl #0x41c4acb4"
+        }
+      ],
+      "state": "requires semantic review; never applied automatically"
+    },
+    {
+      "EF": "0x41C4610C",
+      "MF_candidates": [
+        {
+          "va": "0x41c4624c",
+          "delta_bytes": 320,
+          "context": "cmp r0, #1 ; bne #0x41c46268 ; ldr r0, [pc, #0x894] ; ldrb r0, [r0] ; tst r0, #1"
+        },
+        {
+          "va": "0x41c45b38",
+          "delta_bytes": -1492,
+          "context": "cmp r0, #1 ; beq #0x41c45b9c ; add r1, sp, #4 ; mov r0, sp ; bl #0x41c3d49c"
+        },
+        {
+          "va": "0x41c455c8",
+          "delta_bytes": -2884,
+          "context": "cmp r0, #1 ; moveq r4, #0x33 ; bleq #0x41c44410 ; ldr r7, [pc, #-0x7d8] ; ldrb r0, [r7, #4]"
+        }
+      ],
+      "state": "requires semantic review; never applied automatically"
+    },
+    {
+      "EF": "0x41C48F98",
+      "MF_candidates": [
+        {
+          "va": "0x41c490e4",
+          "delta_bytes": 332,
+          "context": "strb r0, [r4, #0x10] ; mov r0, r4 ; pop {r4, lr} ; mov r1, #0 ; b #0x41c4856c"
+        },
+        {
+          "va": "0x41c49358",
+          "delta_bytes": 960,
+          "context": "cmp r0, #1 ; bne #0x41c49374 ; ldrb r0, [sp] ; cmp r0, #1 ; ldrne r0, [pc, #0x308]"
+        },
+        {
+          "va": "0x41c4991c",
+          "delta_bytes": 2436,
+          "context": "cmp r0, #1 ; beq #0x41c4994c ; bl #0x41c42c4c ; mov r4, r0 ; bl #0x41c4ae1c"
+        }
+      ],
+      "state": "requires semantic review; never applied automatically"
+    },
+    {
+      "EF": "0x41C4920C",
+      "MF_candidates": [
+        {
+          "va": "0x41c490e4",
+          "delta_bytes": -296,
+          "context": "strb r0, [r4, #0x10] ; mov r0, r4 ; pop {r4, lr} ; mov r1, #0 ; b #0x41c4856c"
+        },
+        {
+          "va": "0x41c49358",
+          "delta_bytes": 332,
+          "context": "cmp r0, #1 ; bne #0x41c49374 ; ldrb r0, [sp] ; cmp r0, #1 ; ldrne r0, [pc, #0x308]"
+        },
+        {
+          "va": "0x41c4991c",
+          "delta_bytes": 1808,
+          "context": "cmp r0, #1 ; beq #0x41c4994c ; bl #0x41c42c4c ; mov r4, r0 ; bl #0x41c4ae1c"
+        }
+      ],
+      "state": "requires semantic review; never applied automatically"
+    },
+    {
+      "EF": "0x41C497D0",
+      "MF_candidates": [
+        {
+          "va": "0x41c4991c",
+          "delta_bytes": 332,
+          "context": "cmp r0, #1 ; beq #0x41c4994c ; bl #0x41c42c4c ; mov r4, r0 ; bl #0x41c4ae1c"
+        },
+        {
+          "va": "0x41c49358",
+          "delta_bytes": -1144,
+          "context": "cmp r0, #1 ; bne #0x41c49374 ; ldrb r0, [sp] ; cmp r0, #1 ; ldrne r0, [pc, #0x308]"
+        },
+        {
+          "va": "0x41c490e4",
+          "delta_bytes": -1772,
+          "context": "strb r0, [r4, #0x10] ; mov r0, r4 ; pop {r4, lr} ; mov r1, #0 ; b #0x41c4856c"
+        }
+      ],
+      "state": "requires semantic review; never applied automatically"
+    }
+  ]
+}

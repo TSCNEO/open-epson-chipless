@@ -39,6 +39,26 @@
           }
         }
       ]
+    },
+    {
+      "familia": "Epson XP-240 / XP-241",
+      "codigo_firmware": "FWF732TL",
+      "donde_obtenerlo": "Copia oficial del usuario, cache Epson Software Updater",
+      "versiones": [
+        {
+          "version": "20.26.MF22QA.FY16",
+          "sha256_efu": "aaed59892b77bb85e73a97ece8b6c20dda1f75126f60e42026fa7c88249e8962",
+          "tamano_efu": 7597532,
+          "sha256_rcx": "142f6a5e60405dcce8689c793225d65c23d248a05fa2de1fdd78e2fed6b869b1",
+          "tamano_rcx": 9593123,
+          "soporte": {
+            "descubrir": true,
+            "construir": "experimental_offline",
+            "spec": "data/patches/xp240-241/mf22qa-reviewed-offline.json",
+            "nota": "15/15 contextos EF/MF, emulacion ARM y verificacion estructural superadas. Evidencia fisica positiva en una XP-241; flujo de grabacion y recuperacion no validados. Mantener estado experimental offline."
+          }
+        }
+      ]
     }
   ],
   "como_comprobar": [

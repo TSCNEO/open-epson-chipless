@@ -1,0 +1,459 @@
+{
+  "version_base": "20.26.MF22QA.FY16",
+  "version_declarada": "20.26.ZZ99Z9.FY16",
+  "sha256_rcx_base": "142f6a5e60405dcce8689c793225d65c23d248a05fa2de1fdd78e2fed6b869b1",
+  "crom3_base_ram": "0x41C2D000",
+  "layout": {
+    "tamano_z1": 7483392,
+    "tamano_z2": 2109440,
+    "tamano_cabecera_ipl": 4096,
+    "tamano_seg0": 8192,
+    "offset_seg1": 12288,
+    "tamano_bootloader": 65536,
+    "prefijo_flash_inicio": 65536,
+    "prefijo_flash_fin": 262144,
+    "crom3_offset_flash": 2162688,
+    "seg1_flash_offset": 0
+  },
+  "hook": {
+    "va": "0x00032100",
+    "offset_instr_trampolin": 25404,
+    "offset_puntero_trampolin": 25408,
+    "instr_trampolin": "0xE51FF004",
+    "destino_original": "0x41EBC4FC",
+    "funcion_flush_dcache": "0x00015840"
+  },
+  "parches": [
+    {
+      "va": "0x41c2e07c",
+      "original": "0xe92d47f0",
+      "nuevo": "0xE3A00000",
+      "nota": "lectura CSIC: push {r4-sl, lr} -> mov r0, #0 (exito inmediato)",
+      "ref_ef_va": "0x41C2E07C",
+      "context_score": 1.0
+    },
+    {
+      "va": "0x41c2e080",
+      "original": "0xe1a05001",
+      "nuevo": "0xE12FFF1E",
+      "nota": "lectura CSIC: mov r5, r1 -> bx lr",
+      "ref_ef_va": "0x41C2E080",
+      "context_score": 1.0
+    },
+    {
+      "va": "0x41c2e120",
+      "original": "0xe92d47f0",
+      "nuevo": "0xE3A00000",
+      "nota": "escritura CSIC: push {r4-sl, lr} -> mov r0, #0",
+      "ref_ef_va": "0x41C2E120",
+      "context_score": 1.0
+    },
+    {
+      "va": "0x41c2e124",
+      "original": "0xe1a06001",
+      "nuevo": "0xE12FFF1E",
+      "nota": "escritura CSIC: mov r6, r1 -> bx lr",
+      "ref_ef_va": "0x41C2E124",
+      "context_score": 1.0
+    },
+    {
+      "va": "0x41c2fd28",
+      "original": "0xe3a00000",
+      "nuevo": "0xE3A00001",
+      "nota": "comprobacion de registros: devuelve siempre 1 (cartucho presente)",
+      "ref_ef_va": "0x41C2FD28",
+      "context_score": 1.0
+    },
+    {
+      "va": "0x41c417fc",
+      "original": "0xebffb94c",
+      "nuevo": "0xE3A00000",
+      "nota": "bl agregador de estado -> mov r0, #0 (sin error)",
+      "ref_ef_va": "0x41C41958",
+      "context_score": 1.0
+    },
+    {
+      "va": "0x41c4227c",
+      "original": "0xeb0da3a5",
+      "nuevo": "0xE3A00000",
+      "nota": "llamada auxiliar en Z1_CROM0 -> mov r0, #0",
+      "ref_ef_va": "0x41C423C8",
+      "context_score": 1.0
+    },
+    {
+      "va": "0x41c42704",
+      "original": "0xebffb58a",
+      "nuevo": "0xE3A00000",
+      "nota": "bl agregador de estado -> mov r0, #0",
+      "ref_ef_va": "0x41C42850",
+      "context_score": 1.0
+    },
+    {
+      "va": "0x41c42ad4",
+      "original": "0xebffb496",
+      "nuevo": "0xE3A00000",
+      "nota": "bl agregador de estado -> mov r0, #0",
+      "ref_ef_va": "0x41C42B20",
+      "context_score": 1.0
+    },
+    {
+      "va": "0x41c43360",
+      "original": "0xebffb273",
+      "nuevo": "0xE3A00000",
+      "nota": "bl agregador de estado -> mov r0, #0",
+      "ref_ef_va": "0x41C43390",
+      "context_score": 1.0
+    },
+    {
+      "va": "0x41c43450",
+      "original": "0xebffb237",
+      "nuevo": "0xE3A00000",
+      "nota": "bl agregador de estado -> mov r0, #0",
+      "ref_ef_va": "0x41C43480",
+      "context_score": 1.0
+    },
+    {
+      "va": "0x41c4624c",
+      "original": "0xebffa6b8",
+      "nuevo": "0xE3A00000",
+      "nota": "bl agregador de estado -> mov r0, #0",
+      "ref_ef_va": "0x41C4610C",
+      "context_score": 1.0
+    },
+    {
+      "va": "0x41c490e4",
+      "original": "0xebff9b12",
+      "nuevo": "0xE3A00000",
+      "nota": "bl agregador de estado -> mov r0, #0",
+      "ref_ef_va": "0x41C48F98",
+      "context_score": 1.0
+    },
+    {
+      "va": "0x41c49358",
+      "original": "0xebff9a75",
+      "nuevo": "0xE3A00000",
+      "nota": "bl agregador de estado -> mov r0, #0",
+      "ref_ef_va": "0x41C4920C",
+      "context_score": 1.0
+    },
+    {
+      "va": "0x41c4991c",
+      "original": "0xebff9904",
+      "nuevo": "0xE3A00000",
+      "nota": "bl agregador de estado -> mov r0, #0",
+      "ref_ef_va": "0x41C497D0",
+      "context_score": 1.0
+    }
+  ],
+  "candidatos_pendientes_revision": [
+    {
+      "va": "0x41C32424",
+      "contexto": "cmp r0, #1 ; moveq r0, #0 ; beq #0x41c32458"
+    },
+    {
+      "va": "0x41C326CC",
+      "contexto": "cmp r0, #1 ; beq #0x41c327cc ; mov r0, r5"
+    },
+    {
+      "va": "0x41C34058",
+      "contexto": "cmp r0, #1 ; moveq r5, #0 ; bne #0x41c340a0"
+    },
+    {
+      "va": "0x41C34C00",
+      "contexto": "cmp r0, #1 ; moveq r5, #0 ; bne #0x41c34c48"
+    },
+    {
+      "va": "0x41C34CA0",
+      "contexto": "cmp r0, #1 ; movne r4, #0 ; beq #0x41c34d10"
+    },
+    {
+      "va": "0x41C352A4",
+      "contexto": "cmp r0, #1 ; movne r4, #0 ; beq #0x41c3531c"
+    },
+    {
+      "va": "0x41C35658",
+      "contexto": "cmp r0, #1 ; beq #0x41c3586c ; bl #0x41c3a670"
+    },
+    {
+      "va": "0x41C358CC",
+      "contexto": "cmp r0, #1 ; beq #0x41c359f4 ; mov r0, r7"
+    },
+    {
+      "va": "0x41C35A08",
+      "contexto": "cmp r0, #1 ; beq #0x41c35b30 ; bl #0x41c3a670"
+    },
+    {
+      "va": "0x41C35D4C",
+      "contexto": "cmp r0, #1 ; beq #0x41c36150 ; bl #0x41c3a670"
+    },
+    {
+      "va": "0x41C361E8",
+      "contexto": "cmp r0, #1 ; beq #0x41c36564 ; mov r0, fp"
+    },
+    {
+      "va": "0x41C365BC",
+      "contexto": "cmp r0, #1 ; beq #0x41c367f4 ; mov r0, r8"
+    },
+    {
+      "va": "0x41C36850",
+      "contexto": "cmp r0, #1 ; beq #0x41c36b18 ; mov r0, sb"
+    },
+    {
+      "va": "0x41C36B30",
+      "contexto": "cmp r0, #1 ; ldrne sb, [pc, #0x244] ; movne r0, #0"
+    },
+    {
+      "va": "0x41C36E9C",
+      "contexto": "cmp r0, #1 ; beq #0x41c36efc ; mov r0, #0xf"
+    },
+    {
+      "va": "0x41C37468",
+      "contexto": "cmp r0, #1 ; beq #0x41c375f8 ; bl #0x41c3089c"
+    },
+    {
+      "va": "0x41C37688",
+      "contexto": "cmp r0, #1 ; beq #0x41c37808 ; bl #0x41c3089c"
+    },
+    {
+      "va": "0x41C37884",
+      "contexto": "cmp r0, #1 ; beq #0x41c3789c ; bl #0x41c3089c"
+    },
+    {
+      "va": "0x41C3C3E4",
+      "contexto": "cmp r0, #0 ; bne #0x41c3c4b4 ; mov r1, sp"
+    },
+    {
+      "va": "0x41C40048",
+      "contexto": "mov r4, r0 ; mov r0, r6 ; bl #0x41c2e814"
+    },
+    {
+      "va": "0x41C40400",
+      "contexto": "cmp r0, #1 ; beq #0x41c40418 ; cmp r6, #1"
+    },
+    {
+      "va": "0x41C422D4",
+      "contexto": "cmp r0, #1 ; beq #0x41c4237c ; add r1, sp, #4"
+    },
+    {
+      "va": "0x41C441D8",
+      "contexto": "cmp r0, #1 ; bne #0x41c44220 ; ldrb r0, [r4]"
+    },
+    {
+      "va": "0x41C455C8",
+      "contexto": "cmp r0, #1 ; moveq r4, #0x33 ; bleq #0x41c44410"
+    },
+    {
+      "va": "0x41C45B38",
+      "contexto": "cmp r0, #1 ; beq #0x41c45b9c ; add r1, sp, #4"
+    }
+  ],
+  "_procedencia": "Correspondencia verificada con EF20J9 oficial exacto: 15/15 contextos (33 instrucciones normalizadas), objetivos auxiliares/Z2 confirmados por 16 instrucciones. Compilacion experimental offline solamente; instalacion no autorizada.",
+  "familia": "Epson XP-240 / XP-241",
+  "codigo_firmware": "FWF732TL",
+  "revision_hardware": "pending",
+  "crom3_p0_sha256": "b35fb117dd188e935239618c4e3f828ce2e0ba3b51c4e0f4fa09360773098f53",
+  "z2_sha256_base": "3660a8da217b3392ed324903c48653a357b7414409ef13ce1b4990d8a4a09129",
+  "comparacion_EF_MF": [
+    {
+      "EF": "0x41C41958",
+      "MF_candidates": [
+        {
+          "va": "0x41c417fc",
+          "delta_bytes": -348,
+          "context": "cmp r0, #1 ; beq #0x41c4185c ; bl #0x41c4b008 ; mov r0, #0x288 ; bl #0x41c4acb4"
+        },
+        {
+          "va": "0x41c422d4",
+          "delta_bytes": 2428,
+          "context": "cmp r0, #1 ; beq #0x41c4237c ; add r1, sp, #4 ; mov r0, sp ; bl #0x41c3d49c"
+        },
+        {
+          "va": "0x41c42704",
+          "delta_bytes": 3500,
+          "context": "cmp r0, #1 ; beq #0x41c42760 ; mov r2, #1 ; mov r1, sp ; mov r0, r5"
+        }
+      ],
+      "state": "requires semantic review; never applied automatically"
+    },
+    {
+      "EF": "0x41C423C8",
+      "MF": null,
+      "state": "unresolved cross-module auxiliary; no automated substitution"
+    },
+    {
+      "EF": "0x41C42850",
+      "MF_candidates": [
+        {
+          "va": "0x41c42704",
+          "delta_bytes": -332,
+          "context": "cmp r0, #1 ; beq #0x41c42760 ; mov r2, #1 ; mov r1, sp ; mov r0, r5"
+        },
+        {
+          "va": "0x41c42ad4",
+          "delta_bytes": 644,
+          "context": "cmp r0, #1 ; beq #0x41c42b40 ; bl #0x41c4b008 ; mov r0, #0x288 ; bl #0x41c4acb4"
+        },
+        {
+          "va": "0x41c422d4",
+          "delta_bytes": -1404,
+          "context": "cmp r0, #1 ; beq #0x41c4237c ; add r1, sp, #4 ; mov r0, sp ; bl #0x41c3d49c"
+        }
+      ],
+      "state": "requires semantic review; never applied automatically"
+    },
+    {
+      "EF": "0x41C42B20",
+      "MF_candidates": [
+        {
+          "va": "0x41c42ad4",
+          "delta_bytes": -76,
+          "context": "cmp r0, #1 ; beq #0x41c42b40 ; bl #0x41c4b008 ; mov r0, #0x288 ; bl #0x41c4acb4"
+        },
+        {
+          "va": "0x41c42704",
+          "delta_bytes": -1052,
+          "context": "cmp r0, #1 ; beq #0x41c42760 ; mov r2, #1 ; mov r1, sp ; mov r0, r5"
+        },
+        {
+          "va": "0x41c43360",
+          "delta_bytes": 2112,
+          "context": "cmp r0, #1 ; beq #0x41c433ac ; mov r0, #1 ; bl #0x41c4ab60 ; bl #0x41c4224c"
+        }
+      ],
+      "state": "requires semantic review; never applied automatically"
+    },
+    {
+      "EF": "0x41C43390",
+      "MF_candidates": [
+        {
+          "va": "0x41c43360",
+          "delta_bytes": -48,
+          "context": "cmp r0, #1 ; beq #0x41c433ac ; mov r0, #1 ; bl #0x41c4ab60 ; bl #0x41c4224c"
+        },
+        {
+          "va": "0x41c43450",
+          "delta_bytes": 192,
+          "context": "cmp r0, #1 ; beq #0x41c434e0 ; mov r2, #0x12 ; mov r1, #0x288 ; mov r0, #0"
+        },
+        {
+          "va": "0x41c42ad4",
+          "delta_bytes": -2236,
+          "context": "cmp r0, #1 ; beq #0x41c42b40 ; bl #0x41c4b008 ; mov r0, #0x288 ; bl #0x41c4acb4"
+        }
+      ],
+      "state": "requires semantic review; never applied automatically"
+    },
+    {
+      "EF": "0x41C43480",
+      "MF_candidates": [
+        {
+          "va": "0x41c43450",
+          "delta_bytes": -48,
+          "context": "cmp r0, #1 ; beq #0x41c434e0 ; mov r2, #0x12 ; mov r1, #0x288 ; mov r0, #0"
+        },
+        {
+          "va": "0x41c43360",
+          "delta_bytes": -288,
+          "context": "cmp r0, #1 ; beq #0x41c433ac ; mov r0, #1 ; bl #0x41c4ab60 ; bl #0x41c4224c"
+        },
+        {
+          "va": "0x41c42ad4",
+          "delta_bytes": -2476,
+          "context": "cmp r0, #1 ; beq #0x41c42b40 ; bl #0x41c4b008 ; mov r0, #0x288 ; bl #0x41c4acb4"
+        }
+      ],
+      "state": "requires semantic review; never applied automatically"
+    },
+    {
+      "EF": "0x41C4610C",
+      "MF_candidates": [
+        {
+          "va": "0x41c4624c",
+          "delta_bytes": 320,
+          "context": "cmp r0, #1 ; bne #0x41c46268 ; ldr r0, [pc, #0x894] ; ldrb r0, [r0] ; tst r0, #1"
+        },
+        {
+          "va": "0x41c45b38",
+          "delta_bytes": -1492,
+          "context": "cmp r0, #1 ; beq #0x41c45b9c ; add r1, sp, #4 ; mov r0, sp ; bl #0x41c3d49c"
+        },
+        {
+          "va": "0x41c455c8",
+          "delta_bytes": -2884,
+          "context": "cmp r0, #1 ; moveq r4, #0x33 ; bleq #0x41c44410 ; ldr r7, [pc, #-0x7d8] ; ldrb r0, [r7, #4]"
+        }
+      ],
+      "state": "requires semantic review; never applied automatically"
+    },
+    {
+      "EF": "0x41C48F98",
+      "MF_candidates": [
+        {
+          "va": "0x41c490e4",
+          "delta_bytes": 332,
+          "context": "strb r0, [r4, #0x10] ; mov r0, r4 ; pop {r4, lr} ; mov r1, #0 ; b #0x41c4856c"
+        },
+        {
+          "va": "0x41c49358",
+          "delta_bytes": 960,
+          "context": "cmp r0, #1 ; bne #0x41c49374 ; ldrb r0, [sp] ; cmp r0, #1 ; ldrne r0, [pc, #0x308]"
+        },
+        {
+          "va": "0x41c4991c",
+          "delta_bytes": 2436,
+          "context": "cmp r0, #1 ; beq #0x41c4994c ; bl #0x41c42c4c ; mov r4, r0 ; bl #0x41c4ae1c"
+        }
+      ],
+      "state": "requires semantic review; never applied automatically"
+    },
+    {
+      "EF": "0x41C4920C",
+      "MF_candidates": [
+        {
+          "va": "0x41c490e4",
+          "delta_bytes": -296,
+          "context": "strb r0, [r4, #0x10] ; mov r0, r4 ; pop {r4, lr} ; mov r1, #0 ; b #0x41c4856c"
+        },
+        {
+          "va": "0x41c49358",
+          "delta_bytes": 332,
+          "context": "cmp r0, #1 ; bne #0x41c49374 ; ldrb r0, [sp] ; cmp r0, #1 ; ldrne r0, [pc, #0x308]"
+        },
+        {
+          "va": "0x41c4991c",
+          "delta_bytes": 1808,
+          "context": "cmp r0, #1 ; beq #0x41c4994c ; bl #0x41c42c4c ; mov r4, r0 ; bl #0x41c4ae1c"
+        }
+      ],
+      "state": "requires semantic review; never applied automatically"
+    },
+    {
+      "EF": "0x41C497D0",
+      "MF_candidates": [
+        {
+          "va": "0x41c4991c",
+          "delta_bytes": 332,
+          "context": "cmp r0, #1 ; beq #0x41c4994c ; bl #0x41c42c4c ; mov r4, r0 ; bl #0x41c4ae1c"
+        },
+        {
+          "va": "0x41c49358",
+          "delta_bytes": -1144,
+          "context": "cmp r0, #1 ; bne #0x41c49374 ; ldrb r0, [sp] ; cmp r0, #1 ; ldrne r0, [pc, #0x308]"
+        },
+        {
+          "va": "0x41c490e4",
+          "delta_bytes": -1772,
+          "context": "strb r0, [r4, #0x10] ; mov r0, r4 ; pop {r4, lr} ; mov r1, #0 ; b #0x41c4856c"
+        }
+      ],
+      "state": "requires semantic review; never applied automatically"
+    }
+  ],
+  "revision_estatica": "approved",
+  "referencia_ef_sha256": "fec90a9fdfd0374dd1b2b0235a669b4bc04d7aec446ddfe4280fb17566e1220b",
+  "revision_auxiliar": {
+    "ef_target": "0x41f9c240",
+    "mf_target": "0x41fab118",
+    "context_match_instructions": 16
+  }
+}

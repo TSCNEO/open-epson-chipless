@@ -106,7 +106,17 @@ def analizar_estructura(rcx: bytes) -> dict:
     cabecera_fin = rcx.index(b"\x0c") + 1
     version = informe["package"]
     z1 = rcx[cabecera_fin:cabecera_fin + informe["blocks"][0]["size"]]
-    seg1 = z1[0x3000:]
+    # Recovery packages may omit the first 64 KiB of flash. Derive the
+    # coordinate map from the IPL descriptor, never from a model assumption.
+    descriptor = informe["blocks"][0]["segments"][1]
+    inicio = descriptor["flash_offset"]
+    if inicio not in (0, 0x10000):
+        raise ValueError(f"offset de flash no soportado: {inicio:#x}")
+    cuerpo = z1[descriptor["offset"]:descriptor["offset"] + descriptor["size"]]
+    if len(cuerpo) != descriptor["size"] or inicio + len(cuerpo) < 0x40000:
+        raise ValueError("segmento IPL truncado o prefijo incompleto")
+    # Only map coordinates for inspection. No bytes are added to the RCX.
+    seg1 = bytes(inicio) + cuerpo
     prefijo = seg1[0x10000:0x40000]
     return {
         "version": version,
@@ -114,6 +124,7 @@ def analizar_estructura(rcx: bytes) -> dict:
         "informe": informe,
         "z1": z1,
         "seg1": seg1,
+        "seg1_flash_offset": inicio,
         "prefijo": prefijo,
     }
 
@@ -419,7 +430,9 @@ def main() -> None:
                              ("envoltorio_lectura", "envoltorio_escritura", "presencia", "agregador"))
             if mejor is None or puntuacion > mejor:
                 mejor, mejor_bloque = puntuacion, analisis
-                mejor_offset = contenedor["offset"] - cabecera_fin - 0x3000
+                mejor_offset = (contenedor["offset"] - cabecera_fin
+                                - estructura["informe"]["blocks"][0]["segments"][1]["offset"]
+                                + estructura["seg1_flash_offset"])
 
     if not mejor_bloque:
         raise SystemExit("no se ha podido descomprimir ningun bloque CROM; revisa el fichero")
@@ -428,6 +441,8 @@ def main() -> None:
 
     if not args.emitir_spec:
         return
+    if estructura["seg1_flash_offset"] != 0:
+        raise SystemExit("solo diagnostico: el constructor original no soporta este offset de flash; no emitir spec")
     if not huecos:
         raise SystemExit("no hay hueco libre en el prefijo: no se puede emitir spec")
     if not args.trampolin:
@@ -452,3 +467,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

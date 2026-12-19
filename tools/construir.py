@@ -60,9 +60,17 @@ def construir_hook(spec: dict) -> bytes:
     return b"".join(struct.pack("<I", p) for p in palabras)
 
 
+def flash_index(layout: dict, address: int) -> int:
+    """Translate a physical flash coordinate into a stored seg1 index."""
+    origin = layout.get("seg1_flash_offset", 0)
+    if origin not in (0, 0x10000) or address < origin:
+        raise ValueError("coordenada fuera del segmento de flash admitido")
+    return address - origin
+
+
 def crom3_parte0(z1: bytes, layout: dict) -> bytes:
     """Extrae y descomprime la primera parte del contenedor CROM de Z0_CROM3."""
-    base = layout["crom3_offset_flash"]  # coordenada de seg1 == offset de flash
+    base = flash_index(layout, layout["crom3_offset_flash"])
     if not z1.startswith(b"CROM\xff\xd8", base):
         raise ValueError(f"cabecera CROM ausente en 0x{base:x}")
     pos = base + 10  # "CROM" + 0xFFD8 + longitud big-endian
@@ -91,7 +99,7 @@ def crom3_parte0(z1: bytes, layout: dict) -> bytes:
 def verificar_base(z1: bytes, hook: bytes, spec: dict) -> None:
     """Comprueba trampolin, espacio libre y los opcodes originales antes de tocar nada."""
     layout = spec["layout"]
-    prefijo = layout["prefijo_flash_inicio"]
+    prefijo = flash_index(layout, layout["prefijo_flash_inicio"])
 
     off_insn = prefijo + spec["hook"]["offset_instr_trampolin"]
     off_ptr = prefijo + spec["hook"]["offset_puntero_trampolin"]
@@ -101,7 +109,7 @@ def verificar_base(z1: bytes, hook: bytes, spec: dict) -> None:
     if ptr != palabra(spec["hook"]["destino_original"]):
         raise ValueError(f"trampolin inesperado: destino 0x{ptr:08x}")
 
-    inicio_hook = palabra(spec["hook"]["va"])  # coordenada de seg1 == offset de flash
+    inicio_hook = flash_index(layout, palabra(spec["hook"]["va"]))
     tramo = z1[inicio_hook:inicio_hook + len(hook)]
     if len(tramo) != len(hook) or any(b != 0xFF for b in tramo):
         raise ValueError(
@@ -153,7 +161,7 @@ def actualizar_manifiesto(cabecera: bytes, version: str, tamano_z1: int, spec: d
     return texto.encode("ascii")
 
 
-def construye(rcx_base: bytes, spec: dict, version: str, incluir_bootloader: bool) -> tuple[bytes, dict]:
+def construye(rcx_base: bytes, spec: dict, version: str, incluir_bootloader: bool, permitir_experimental_offline: bool = False) -> tuple[bytes, dict]:
     if hashlib.sha256(rcx_base).hexdigest() != spec["sha256_rcx_base"]:
         raise ValueError(f"la entrada no es la version base esperada ({spec['sha256_rcx_base']})")
     if not VERSION_RE.match(version):
@@ -166,6 +174,32 @@ def construye(rcx_base: bytes, spec: dict, version: str, incluir_bootloader: boo
             raise ValueError(f"suma de 16 bits invalida en la entrada ({bloque['zone']})")
         if not all(seg.get("sha1_ok", True) for seg in bloque["segments"]):
             raise ValueError(f"SHA-1 IPL invalido en la entrada ({bloque['zone']})")
+
+    # A full MF22QA image has flash origin zero, so origin is NOT a
+    # reliable way to distinguish the unreviewed MF family.
+    if informe["package"] != spec["version_base"]:
+        raise ValueError("version declarada de la entrada no coincide con spec")
+    familia_mf = bool(re.match(r"^[^.]+\.[^.]+\.MF", informe["package"]))
+    if familia_mf:
+        if incluir_bootloader:
+            raise ValueError("familia MF: se prohibe incluir bootloader")
+        # Static comparison can approve an OFFLINE experiment, never hardware.
+        if spec.get("revision_estatica") != "approved":
+            raise ValueError("familia MF sin revision estatica approved: construccion bloqueada")
+        if spec.get("referencia_ef_sha256") != "fec90a9fdfd0374dd1b2b0235a669b4bc04d7aec446ddfe4280fb17566e1220b" or len(spec["parches"]) != 15:
+            raise ValueError("familia MF: referencia y tabla de 15 puntos incompletas")
+        if not permitir_experimental_offline:
+            raise ValueError("familia MF: requiere --experimental-offline; no autoriza grabacion")
+    descriptor = informe["blocks"][0]["segments"][1]
+    origin = descriptor["flash_offset"]
+    if origin != layout.get("seg1_flash_offset", 0):
+        raise ValueError("offset de flash no coincide con el spec")
+    if descriptor["offset"] != layout["offset_seg1"]:
+        raise ValueError("offset seg1 no coincide con el spec")
+    if origin != 0 and incluir_bootloader:
+        raise ValueError("el paquete original no contiene el bootloader")
+    if origin != 0 and spec.get("revision_hardware") != "approved":
+        raise ValueError("spec parcial MF sin revision_hardware approved: se bloquea la construccion")
 
     fin_cabecera = rcx_base.index(b"\x0c") + 1
     if len(rcx_base) != fin_cabecera + layout["tamano_z1"] + layout["tamano_z2"]:
@@ -184,22 +218,24 @@ def construye(rcx_base: bytes, spec: dict, version: str, incluir_bootloader: boo
     cabecera_y_seg0 = bytearray(z1[:layout["offset_seg1"]])
     seg1 = bytearray(z1[layout["offset_seg1"]:])
 
-    prefijo_ref = bytes(seg1[layout["prefijo_flash_inicio"]:layout["prefijo_flash_fin"]])
+    pref_ini = flash_index(layout, layout["prefijo_flash_inicio"])
+    pref_fin = flash_index(layout, layout["prefijo_flash_fin"])
+    prefijo_ref = bytes(seg1[pref_ini:pref_fin])
     struct.pack_into(
         "<I",
         seg1,
-        layout["prefijo_flash_inicio"] + spec["hook"]["offset_puntero_trampolin"],
+        pref_ini + spec["hook"]["offset_puntero_trampolin"],
         palabra(spec["hook"]["va"]),
     )
-    inicio_hook = palabra(spec["hook"]["va"])
+    inicio_hook = flash_index(layout, palabra(spec["hook"]["va"]))
     seg1[inicio_hook:inicio_hook + len(hook)] = hook
-    prefijo_nuevo = bytes(seg1[layout["prefijo_flash_inicio"]:layout["prefijo_flash_fin"]])
+    prefijo_nuevo = bytes(seg1[pref_ini:pref_fin])
 
     if incluir_bootloader:
         offset_flash = 0
     else:
-        seg1 = seg1[layout["tamano_bootloader"]:]
         offset_flash = layout["tamano_bootloader"]
+        seg1 = seg1[flash_index(layout, offset_flash):]
 
     seg1_bytes = bytes(seg1)
     suma16 = sum(seg1_bytes) & 0xFFFF
@@ -235,8 +271,7 @@ def construye(rcx_base: bytes, spec: dict, version: str, incluir_bootloader: boo
     permitidos = set(
         range(spec["hook"]["offset_puntero_trampolin"],
               spec["hook"]["offset_puntero_trampolin"] + 4)
-    ) | set(range(inicio_hook - layout["prefijo_flash_inicio"],
-              inicio_hook - layout["prefijo_flash_inicio"] + len(hook)))
+    ) | set(range(inicio_hook - pref_ini, inicio_hook - pref_ini + len(hook)))
     if any(
         prefijo_ref[i] != prefijo_nuevo[i]
         for i in range(len(prefijo_ref))
@@ -255,6 +290,9 @@ def construye(rcx_base: bytes, spec: dict, version: str, incluir_bootloader: boo
         "tamano_salida": len(rcx_nuevo),
         "sha256_salida": hashlib.sha256(rcx_nuevo).hexdigest(),
         "verificado": True,
+        "experimental_offline": familia_mf,
+        "hardware_validado": False if familia_mf else None,
+        "autorizado_para_grabar": False if familia_mf else None,
     }
     return rcx_nuevo, resumen
 
@@ -270,6 +308,7 @@ def main() -> None:
         action="store_true",
         help="Incluye los primeros 64 KiB (BooSt). NO recomendado: ahi vive el modo recuperacion",
     )
+    parser.add_argument("--experimental-offline", action="store_true", help="Construccion MF experimental local, SIN autorizacion de grabacion")
     args = parser.parse_args()
 
     spec = json.loads(args.spec.read_text(encoding="utf-8"))
@@ -277,7 +316,7 @@ def main() -> None:
                or epson_rcx.version_mayor(spec["version_base"]))
     try:
         rcx_base = epson_rcx.load_rcx(args.entrada)
-        rcx_nuevo, resumen = construye(rcx_base, spec, version, args.incluir_bootloader)
+        rcx_nuevo, resumen = construye(rcx_base, spec, version, args.incluir_bootloader, args.experimental_offline)
     except (OSError, ValueError, KeyError, struct.error, zipfile.BadZipFile, AssertionError) as exc:
         parser.exit(1, f"Error: {exc}\n")
 
@@ -302,3 +341,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
